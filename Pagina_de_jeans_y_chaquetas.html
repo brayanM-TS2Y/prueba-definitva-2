@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DB Fashion — Jeans & Chaquetas</title>
+<style>
+:root{
+  --bg:#0f1724;
+  --muted:#cbd5e1;
+  --accent1:#ff6ec4;
+  --accent2:#7873f5;
+  --accent3:#42e695;
+  --glass: rgba(255,255,255,0.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(180deg,#071027 0%, #0f1724 100%);color:var(--muted)}
+.wrap{max-width:1200px;margin:28px auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo-animado{
+  width:72px;height:72px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:28px;background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+  background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:moveGradient 5s linear infinite;
+  box-shadow:0 6px 24px rgba(124,58,237,0.18);
+}
+@keyframes moveGradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+h1{margin:0;font-size:20px;color:white}
+p.lead{margin:0;color:#a5b4c8;font-size:13px}
+.actions-header{display:flex;align-items:center;gap:12px}
+.search{padding:8px 12px;border-radius:12px;border:none;background:var(--glass);color:var(--muted);min-width:200px}
+.cart-btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;color:white;padding:8px 12px;border-radius:12px;cursor:pointer;position:relative;font-weight:700}
+.cart-count{position:absolute;top:-8px;right:-8px;background:#ff3b3b;color:white;padding:4px 7px;border-radius:50%;font-size:12px}
+.hero{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,rgba(255,110,196,0.06),rgba(120,115,245,0.04));padding:18px;border-radius:14px;margin-bottom:18px}
+.hero h2{margin:0;color:white;font-size:22px}
+.hero p{margin:6px 0;color:#b6c2d6}
+.btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+.btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;margin-right:10px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:12px;color:var(--muted);box-shadow:0 6px 18px rgba(2,6,23,0.6);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(2,6,23,0.75)}
+.thumb{height:200px;border-radius:10px;background-size:cover;background-position:center;margin-bottom:12px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.meta h3{margin:0;font-size:16px;color:#fff}
+.price{font-weight:800;color:var(--accent3)}
+.specs{font-size:13px;color:#9fb0c9;margin:8px 0;min-height:38px}
+.card .card-actions{display:flex;gap:8px;margin-top:auto}
+.btn-small{padding:8px 10px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+.btn-spec{background:#0b1220;color:var(--muted);border:1px solid rgba(255,255,255,0.03)}
+.btn-add{background:linear-gradient(90deg,var(--accent2),var(--accent3));color:white}
+footer{margin-top:24px;text-align:center;color:#93a3bf;font-size:13px}
+.modal-back{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
+.modal{background:linear-gradient(180deg,#071427,#0b1220);padding:18px;border-radius:12px;max-width:520px;width:100%;color:var(--muted);box-shadow:0 10px 40px rgba(2,6,23,0.8)}
+.close{float:right;cursor:pointer}
+input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);margin-bottom:10px}
+.pay-btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;border:0;padding:12px;border-radius:10px;cursor:pointer;font-weight:800;width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo-animado">DB</div>
+      <div>
+        <h1>DB Fashion</h1>
+        <p class="lead">Jeans, chaquetas y más — envíos y pagos simples</p>
+      </div>
+    </div>
+    <div class="actions-header">
+      <input class="search" id="search" placeholder="Buscar producto..."/>
+      <button class="cart-btn" id="openCartBtn">🛒 Carrito <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h2>Temporada 2025</h2>
+      <p>Diseños exclusivos, ediciones limitadas y envío rápido.</p>
+      <button class="btn btn-primary" onclick="showCatalog('jeans')">Ver catálogo de jeans</button>
+      <button class="btn btn-primary" onclick="showCatalog('chaquetas')">Ver catálogo de chaquetas</button>
+    </div>
+  </section>
+
+  <div id="catalog" class="grid"></div>
+
+  <footer>© 2025 DB Fashion — Ajusta precios y datos en el script.</footer>
+</div>
+
+<!-- Modals -->
+<div id="specModal" class="modal-back"><div class="modal"><span class="close" onclick="closeSpec()">✕</span><h3 id="specTitle"></h3><p id="specText"></p></div></div>
+<div id="cartModal" class="modal-back"><div class="modal"><span class="close" onclick="closeCart()">✕</span><h3>Tu carrito</h3><div id="cartList"></div><p><strong>Total:</strong> $<span id="cartTotal">0</span></p><button class="btn pay-btn" onclick="openCheckout()">Finalizar compra</button></div></div>
+<div id="checkoutModal" class="modal-back"><div class="modal">
+  <span class="close" onclick="closeCheckout()">✕</span>
+  <h3>Pago y envío</h3>
+  <input id="c_name" placeholder="Nombre completo"/>
+  <input id="c_phone" placeholder="Teléfono"/>
+  <textarea id="c_address" rows="2" placeholder="Dirección"></textarea>
+  <select id="c_method">
+    <option value="contra">Contra entrega</option>
+    <option value="nequi">Nequi</option>
+    <option value="daviplata">Daviplata</option>
+  </select>
+  <div id="virtualInfo" style="display:none">
+    <input id="c_amount" type="number" min="1" placeholder="Monto a pagar"/>
+  </div>
+  <button class="pay-btn" onclick="confirmOrder()">Confirmar pedido</button>
+</div></div>
+
+<script>
+const NUM_SELLER = "573249517671";
+const NUM_NEQUI = "3249517671";
+const NUM_DAVIPLATA = "3249517671";
+
+let CART=[];
+
+const JEANS = [
+  {id:1,name:"Jeans clásico azul",price:45,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=60",spec:"Tallas 28-38 • Algodón premium • Azul • Unisex"},
+  {id:2,name:"Jeans slim negro",price:50,img:"https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=800&q=60",spec:"Tallas 28-38 • Mezclilla • Negro • Juvenil"},
+  {id:3,name:"Jeans desgastado",price:55,img:"https://images.unsplash.com/photo-1520975916188-93378f2a2d87?auto=format&fit=crop&w=800&q=60",spec:"Tallas 28-38 • Mezclilla • Azul claro • Juvenil"},
+  {id:4,name:"Jeans skinny gris",price:52,img:"https://images.unsplash.com/photo-1593032457862-8e7c09d2a0e4?auto=format&fit=crop&w=800&q=60",spec:"Tallas 28-38 • Mezclilla • Gris • Unisex"},
+  {id:5,name:"Jeans rotos",price:48,img:"https://images.unsplash.com/photo-1593032559885-28f8d7aa3f33?auto=format&fit=crop&w=800&q=60",spec:"Tallas 28-38 • Mezclilla • Azul • Juvenil"},
+  {id:6,name:"Jeans vintage azul",price:60,img:"https://images.unsplash.com/photo-1600185366130-3be5f3c02144?auto=format&w=800&q=60",spec:"Tallas 28-38 • Mezclilla premium • Azul oscuro • Adultos"}
+];
+
+const CHAQUETAS = [
+  {id:101,name:"Chaqueta de cuero clásica",price:120,img:"https://images.unsplash.com/photo-1612817159949-195c1b1c2de8?auto=format&w=800&q=60",spec:"S-XL • Cuero sintético • Negro/Marrón • Adultos"},
+  {id:102,name:"Chaqueta acolchada ligera",price:80,img:"https://images.unsplash.com/photo-1548777123-8e75a087b02c?auto=format&w=800&q=60",spec:"S-XL • Poliéster • Varios colores • Juvenil"},
+  {id:103,name:"Chaqueta deportiva",price:70,img:"https://images.unsplash.com/photo-1618354696795-69b70143251f?auto=format&w=800&q=60",spec:"S-XL • Nylon • Azul/Rojo • Unisex"},
+  {id:104,name:"Chaqueta impermeable",price:90,img:"https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&w=800&q=60",spec:"S-XL • Impermeable • Verde/Negro • Juvenil"},
+  {id:105,name:"Chaqueta militar",price:110,img:"https://images.unsplash.com/photo-1612874747680-7c5c35f91897?auto=format&w=800&q=60",spec:"S-XL • Algodón reforzado • Verde oliva • Adultos"},
+  {id:106,name:"Chaqueta bomber",price:95,img:"https://images.unsplash.com/photo-1551817958-20204f3e490d?auto=format&w=800&q=60",spec:"S-XL • Nylon • Negro/Rojo • Unisex"},
+  {id:107,name:"Chaqueta con capucha",price:85,img:"https://images.unsplash.com/photo-1613412602995-0be6fa210b2c?auto=format&w=800&q=60",spec:"S-XL • Poliéster • Gris/Negro • Juvenil"},
+  {id:108,name:"Chaqueta elegante",price:130,img:"https://images.unsplash.com/photo-1580894894518-693e2e0b6f97?auto=format&w=800&q=60",spec:"S-XL • Lana • Negro • Adultos"}
+];
+
+const catalogEl = document.getElementById("catalog");
+
+function showCatalog(type){
+  const products = type==="jeans"?JEANS:CHAQUETAS;
+  catalogEl.innerHTML="";
+  products.forEach(p=>{
+    const div=document.createElement("div");
+    div.className="card";
+    div.innerHTML=`
+      <div class="thumb" style="background-image:url('${p.img}')"></div>
+      <div class="meta"><h3>${p.name}</h3><div class="price">$${p.price}</div></div>
+      <div class="specs">${p.spec}</div>
+      <div class="card-actions">
+        <button class="btn-small btn-spec" onclick="viewSpec(${p.id},'${type}')">Especificaciones</button>
+        <button class="btn-small btn-add" onclick="addCart(${p.id},'${type}')">Añadir</button>
+      </div>`;
+    catalogEl.appendChild(div);
+  });
+}
+
+function viewSpec(id,type){const p=(type==="jeans"?JEANS:CHAQUETAS).find(x=>x.id===id);document.getElementById("specTitle").innerText=p.name;document.getElementById("specText").innerText=p.spec+" | Precio: $"+p.price;document.getElementById("specModal").style.display="flex";}
+function closeSpec(){document.getElementById("specModal").style.display="none";}
+
+function addCart(id,type){const p=(type==="jeans"?JEANS:CHAQUETAS).find(x=>x.id===id);const f=CART.find(i=>i.id===id);if(f)f.qty++;else CART.push({id:p.id,name:p.name,price:p.price,qty:1});updateCartUI();}
+function updateCartUI(){document.getElementById("cartCount").innerText=CART.reduce((s,it)=>s+it.qty,0);if(document.getElementById("cartModal").style.display==="flex")renderCartList();}
+function renderCartList(){const el=document.getElementById("cartList");el.innerHTML="";let t=0;if(CART.length===0)el.innerHTML="<p>Carrito vacío</p>";CART.forEach(it=>{t+=it.price*it.qty;const row=document.createElement("div");row.innerText=`${it.name} x${it.qty} — $${it.price*it.qty}`;el.appendChild(row)});document.getElementById("cartTotal").innerText=t;}
+function openCart(){document.getElementById("cartModal").style.display="flex";renderCartList();}
+function closeCart(){document.getElementById("cartModal").style.display="none";}
+document.getElementById("openCartBtn").addEventListener("click",openCart);
+
+function openCheckout(){closeCart();document.getElementById("checkoutModal").style.display="flex";}
+function closeCheckout(){document.getElementById("checkoutModal").style.display="none";}
+
+document.getElementById("c_method").addEventListener("change",e=>{
+  if(e.target.value==="nequi"||e.target.value==="daviplata")document.getElementById("virtualInfo").style.display="block";
+  else document.getElementById("virtualInfo").style.display="none";
+});
+
+function confirmOrder(){
+  const name=document.getElementById("c_name").value.trim();
+  const phone=document.getElementById("c_phone").value.trim();
+  const addr=document.getElementById("c_address").value.trim();
+  const method=document.getElementById("c_method").value;
+  const amount=document.getElementById("c_amount").value;
+  if(!name||!phone||!addr){alert("Completa todos los campos.");return;}
+  if(CART.length===0){alert("Carrito vacío.");return;}
+  let total = CART.reduce((s,it)=>s+it.price*it.qty,0);
+  let msg=`Hola! Quiero realizar un pedido:\n\n`;
+  CART.forEach(it=>{msg+=`${it.name} x${it.qty} — $${it.price*it.qty}\n`});
+  msg+=`\nTotal: $${total}\nNombre: ${name}\nTel: ${phone}\nDirección: ${addr}\nMétodo de pago: ${method}`;
+  if(method==="contra"){
+    window.open(`https://wa.me/${NUM_SELLER}?text=${encodeURIComponent(msg)}`,"_blank");
+  } else {
+    if(!amount){alert("Ingrese el monto a pagar");return;}
+    msg+=`\nMonto a pagar: $${amount}`;
+    const num=method==="nequi"?NUM_NEQUI:NUM_DAVIPLATA;
+    window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`,"_blank");
+  }
+  CART=[];updateCartUI();closeCheckout();
+}
+</script>
+</body>
+</html>
